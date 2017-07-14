@@ -22,3 +22,14 @@ As it was not quite clear to me weather what was asked was just to provide a nat
 * A static method in the interface acts as a factory for creating Person for the third party code, and it will create ImmutablePersons.
 * Drawbacks : It is a more complicated solution, and we create more objects, even though the memory footprint is still neglectable. 
 
+## Issue 2 : Provide a persistence mechanism
+### Rejected solutions
+* Using simple Java serialization : It is simple, does not requires any new dependency but it would get tricky if we had more complicated objects. Also, the file it produces is not humanly readable.
+* Using a NoSQL DB : That would be a good solution, but this is a very simple project and I imagine, the idea was to only need an executable JAR file and no need to install any other tool.
+* Using a Relational SGDB, using Hibernate or a lower level API like JDBCTemplate : That is way too much of setup and dependencies for a simple project like that.
+### Chosen solution
+I decided to store the data in a single file (to be able to find all the data easily), and I decided to use JSON serialization because it is concise, easily parseable and human readable. To make things easier to implement, I added a dependency to Jackson. I modified the maven build to make a jar with dependencies to be able to execute the app with a single jar.
+Please not that: 
+* The implemented solution is not scalable (we load and rewrite the whole database (file) everytime we execute the app)
+* The implemented solution is not Thread-Safe. If we were to use the PersonDAO within two threads at the same time, there would be big troubles. Same if we were to execute two instances of the app at the same time.
+* The database file is in the app folder for simplicity, this is obviously not a good practice.
