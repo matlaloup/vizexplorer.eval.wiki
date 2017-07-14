@@ -20,5 +20,5 @@ As it was not quite clear to me weather what was asked was just to provide a nat
 * Both MutablePerson and ImmutablePerson implement the Person Interface. All the implementation logic is in MutablePerson, And ImmutablePerson is just a decorator that relies on the good implementation of MutablePerson (there is no code duplication). 
 * Of course ImmutablePerson does not expose any setter method. Also, MutablePerson is package protected to avoid use from third parties.
 * A static method in the interface acts as a factory for creating Person for the third party code, and it will create ImmutablePersons.
-
+* Drawbacks : It is a more complicated solution, and we create more objects, even though the memory footprint is still neglectable. 
 
