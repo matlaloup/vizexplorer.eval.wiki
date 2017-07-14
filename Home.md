@@ -60,5 +60,11 @@ The gender was modelized as a String. It is very weak as each application user c
 * The AppTest was not unitary as it tested two very different outcomes in the same method. I splitted it in two, and used the  @Before and @After annotation for mutualizing the test setup and cleaning.
 * I added a TestSuite which can be useful to test everything at once, while being in the development phase.
 
+### Other possible improvements
+* In the Person class, name shoud be split into firstName and lastName but I guess it was like that for the sake of the project simplicity. 
+* The person id should be generated using another way but that depends on the persistence solution.
+* The main app should use System.exit() with appropriate exit codes. But it was simpler to keep it like that, and it is not so much of an issue.
+* The App class (being the main class !) would deserve a very good Javadoc.
+
 
 
