@@ -33,6 +33,7 @@ Please not that:
 * The implemented solution is not scalable (we load and rewrite the whole database (file) everytime we execute the app)
 * The implemented solution is not Thread-Safe. If we were to use the PersonDAO within two threads at the same time, there would be big troubles. Same if we were to execute two instances of the app at the same time.
 * The database file is in the app folder for simplicity, this is obviously not a good practice.
+* I should have done many more Tests, especially a PersonDAOTest class would be really necessary.
 
 ## Issue 3: Modify copy Person of the original
 Unlike String, dates are mutable Object (though through a deprecated API), so cloning the Date is necessary if we want to be safe. I added the test case that shows the problem.
