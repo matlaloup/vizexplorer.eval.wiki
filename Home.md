@@ -49,8 +49,15 @@ I thought we were on the first case which implied 4 things:
 * Writing the id is useful (especially if we do a create and need the id for further modification)
 In conclusion, I allowed myself to generate the toString content using Eclipse, because it is quick and simple :)
 
+## Other improvements
 
+### Branch "genderImprovement"
+The gender was modelized as a String. It is very weak as each application user can use a different word, with different case or language to describe the gender. That makes or database hard to query and our business logic very weak. An enum is the obvious way to solve the issue.
 
+### Branch "testImprovements"
+
+* The AppTest was not unitary as it tested two very different outcomes in the same method. I splitted it in two, and used the  @Before and @After annotation for mutualizing the test setup and cleaning.
+* I added a TestSuite which can be useful to test everything at once, while being in the development phase.
 
 
 
