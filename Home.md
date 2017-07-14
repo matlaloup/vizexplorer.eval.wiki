@@ -4,7 +4,7 @@
 
 After spending some time configuring my Eclipse project for matching the code style, I found out a few inconstencies with dealing with withe spaces for array, method parameter declaration and annotation value. I also thought the @Override automatically added by Eclipse within my configuration was useful. Hence, I decided to make an initial commit (not in the master branch, but as a root commit for all my work) to deal with those minor issues.
 
-## Issue 1 : Implementing an ImmutablePerson
+## Issue 1: Implementing an ImmutablePerson
 As it was not quite clear to me weather what was asked was just to provide a natural way to create an ImmutablePerson for third party code or to completely prevent using a mutable Person, I decided to go for the safest, more restrictive second option.
 
 ### Rejected solutions
@@ -20,9 +20,9 @@ As it was not quite clear to me weather what was asked was just to provide a nat
 * Both MutablePerson and ImmutablePerson implement the Person Interface. All the implementation logic is in MutablePerson, And ImmutablePerson is just a decorator that relies on the good implementation of MutablePerson (there is no code duplication). 
 * Of course ImmutablePerson does not expose any setter method. Also, MutablePerson is package protected to avoid use from third parties.
 * A static method in the interface acts as a factory for creating Person for the third party code, and it will create ImmutablePersons.
-* Drawbacks : It is a more complicated solution, and we create more objects, even though the memory footprint is still neglectable. 
+* Drawbacks: It is a more complicated solution, and we create more objects, even though the memory footprint is still neglectable. 
 
-## Issue 2 : Provide a persistence mechanism
+## Issue 2: Provide a persistence mechanism
 ### Rejected solutions
 * Using simple Java serialization : It is simple, does not requires any new dependency but it would get tricky if we had more complicated objects. Also, the file it produces is not humanly readable.
 * Using a NoSQL DB : That would be a good solution, but this is a very simple project and I imagine, the idea was to only need an executable JAR file and no need to install any other tool.
@@ -33,3 +33,24 @@ Please not that:
 * The implemented solution is not scalable (we load and rewrite the whole database (file) everytime we execute the app)
 * The implemented solution is not Thread-Safe. If we were to use the PersonDAO within two threads at the same time, there would be big troubles. Same if we were to execute two instances of the app at the same time.
 * The database file is in the app folder for simplicity, this is obviously not a good practice.
+
+## Issue 3: Modify copy Person of the original
+Unlike String, dates are mutable Object (though through a deprecated API), so cloning the Date is necessary if we want to be safe. I added the test case that shows the problem.
+
+## Issue 4: Execution of App should print Person fields in human readable way 
+There are two possible interpretations to that issue:
+* We want to print Person information for technical people, for debugging/logging purposes for instance.
+* We want to print a Person object for end users, that want a really nice looking description.
+
+I thought we were on the first case which implied 4 things:
+* We can override the toString method which fits that purpose well.
+* There's no need to worry about the formatting of the Date, otherwise I would have used a Date formatter.
+* Even if a field is null, writing "null" in the description is acceptable
+* Writing the id is useful (especially if we do a create and need the id for further modification)
+In conclusion, I allowed myself to generate the toString content using Eclipse, because it is quick and simple :)
+
+
+
+
+
+
